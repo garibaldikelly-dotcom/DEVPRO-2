@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>DevPro | Login</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+
+<div class="login-card">
+  <img src="assets/logo.svg" class="logo">
+  <h2>Iniciar Sesión</h2>
+
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Contraseña">
+
+  <button onclick="handleLogin()">Entrar</button>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/state.js"></script>
+<script>
+function handleLogin() {
+  const user = authenticate(email.value, password.value);
+  if (!user) return alert("Credenciales inválidas");
+
+  State.user = user;
+  saveState();
+  window.location.href = "app.html";
+}
+</script>
+</body>
+</html>

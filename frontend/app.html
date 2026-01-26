@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>DevPro</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <img src="assets/logo.svg" class="logo">
+    <button onclick="loadProjects()">📁 Proyectos</button>
+    <button onclick="loadKanban()">🧠 Kanban</button>
+    <button onclick="loadTeam()">👥 Equipo</button>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <span id="userInfo"></span>
+      <button onclick="logout()">Salir</button>
+    </header>
+
+    <section id="view"></section>
+  </main>
+</div>
+
+<div id="modal" class="modal hidden"></div>
+
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/kanban.js"></script>
+<script src="js/team.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

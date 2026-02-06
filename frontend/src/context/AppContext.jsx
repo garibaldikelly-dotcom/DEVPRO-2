@@ -3,16 +3,18 @@ import { createContext, useContext, useState } from "react";
 const AppContext = createContext();
 
 export function AppProvider({ children }) {
-  const [user, setUser] = useState(JSON.parse(localStorage.getItem("user")));
-
-  const login = (user, token) => {
-    setUser(user);
-    localStorage.setItem("user", JSON.stringify(user));
-    localStorage.setItem("token", token);
-  };
+  const [user, setUser] = useState(null);
+  const [tasks, setTasks] = useState([]);
+  const [projects, setProjects] = useState([]);
+  const [users, setUsers] = useState([]);
 
   return (
-    <AppContext.Provider value={{ user, login }}>
+    <AppContext.Provider value={{
+      user, setUser,
+      tasks, setTasks,
+      projects, setProjects,
+      users, setUsers
+    }}>
       {children}
     </AppContext.Provider>
   );

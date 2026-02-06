@@ -1,24 +1,42 @@
 import { useState } from "react";
-import { login as apiLogin } from "../services/auth";
 import { useApp } from "../context/AppContext";
+import { login } from "../services/api";
 
 export default function Login() {
-  const { login } = useApp();
+  const { setUser } = useApp();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const submit = async e => {
-    e.preventDefault();
-    const data = await apiLogin(email, password);
-    login(data.user, data.token);
-  };
+  async function handleLogin() {
+    try {
+      const data = await login(email, password);
+      localStorage.setItem("token", data.token);
+      setUser(data.user);
+    } catch {
+      alert("Login incorrecto");
+    }
+  }
 
   return (
-    <form onSubmit={submit} className="login">
-      <h2>DevPro</h2>
-      <input placeholder="Email" onChange={e=>setEmail(e.target.value)} />
-      <input type="password" placeholder="Password" onChange={e=>setPassword(e.target.value)} />
-      <button>Entrar</button>
-    </form>
+    <div className="login-page">
+      <div className="login-card">
+        <h2>Iniciar Sesión</h2>
+
+        <input
+          placeholder="Email"
+          value={email}
+          onChange={e => setEmail(e.target.value)}
+        />
+
+        <input
+          type="password"
+          placeholder="Contraseña"
+          value={password}
+          onChange={e => setPassword(e.target.value)}
+        />
+
+        <button onClick={handleLogin}>Entrar</button>
+      </div>
+    </div>
   );
 }

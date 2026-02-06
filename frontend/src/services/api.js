@@ -1,60 +1,66 @@
-const API = "/api";
+const API_URL = "http://localhost:4000/api";
 
-export async function getProjects() {
-  const res = await fetch(`${API}/projects`);
-  return res.json();
-}
-
-export async function createProject(data) {
-  const res = await fetch(`${API}/projects`, {
+export async function login(email, password) {
+  const res = await fetch(`${API_URL}/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
+    body: JSON.stringify({ email, password })
   });
+
+  if (!res.ok) throw new Error("Credenciales inválidas");
   return res.json();
 }
 
-export async function updateProject(id, data) {
-  const res = await fetch(`${API}/projects/${id}`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
+
+/* ================= AUTH ================= */
+
+export async function login(email, password) {
+  // 🔹 MOCK TEMPORAL
+  if (password !== "1234") throw new Error("Credenciales inválidas");
+
+  return {
+    id: 1,
+    name: "Admin",
+    email,
+    role: "Admin",
+    token: "fake-jwt-token"
+  };
+
+  // 🔹 REAL (cuando conectes backend)
+  /*
+  const res = await fetch(`${API_URL}/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type":"application/json" },
+    body: JSON.stringify({ email, password })
   });
+  if (!res.ok) throw new Error("Login inválido");
   return res.json();
+  */
 }
 
-export async function deleteProject(id) {
-  await fetch(`${API}/projects/${id}`, { method: "DELETE" });
-}
+/* ================= TASKS ================= */
 
 export async function getTasks() {
-  const res = await fetch(`${API}/tasks`);
-  return res.json();
+  return [
+    { id:1, title:"Login UI", status:"todo", priority:"Alta" },
+    { id:2, title:"Kanban", status:"progress", priority:"Media" },
+    { id:3, title:"Dashboard", status:"done", priority:"Alta" }
+  ];
 }
 
-export async function createTask(data) {
-  const res = await fetch(`${API}/tasks`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-  });
-  return res.json();
+/* ================= PROJECTS ================= */
+
+export async function getProjects() {
+  return [
+    { id:1, title:"DevPro Platform", status:"Activo" }
+  ];
 }
 
-export async function updateTask(id, data) {
-  const res = await fetch(`${API}/tasks/${id}`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-  });
-  return res.json();
-}
-
-export async function deleteTask(id) {
-  await fetch(`${API}/tasks/${id}`, { method: "DELETE" });
-}
+/* ================= USERS ================= */
 
 export async function getUsers() {
-  const res = await fetch(`${API}/users`);
-  return res.json();
+  return [
+    { id:1, name:"Admin", role:"Admin" },
+    { id:2, name:"Dev", role:"Developer" }
+  ];
 }

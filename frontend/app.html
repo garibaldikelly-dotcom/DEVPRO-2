@@ -1,38 +1,79 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<title>DevPro</title>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <title>DevPro | Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
 <body>
 
+<!-- ================== APP CONTAINER ================== -->
 <div class="app">
+
+  <!-- ================== SIDEBAR ================== -->
   <aside class="sidebar">
-    <img src="assets/logo.svg" class="logo">
-    <button onclick="loadProjects()">📁 Proyectos</button>
-    <button onclick="loadKanban()">🧠 Tareas</button>
-    <button onclick="loadTeam()">👥 Equipo</button>
+    <img src="assets/logo.svg" alt="DevPro" class="logo">
+
+    <nav>
+      <button onclick="loadDashboard()">📊 Dashboard</button>
+      <button onclick="loadKanban()">🧠 Tareas</button>
+      <button onclick="loadProjects()">📁 Proyectos</button>
+      <button onclick="loadTeam()">👥 Equipo</button>
+    </nav>
   </aside>
 
+  <!-- ================== MAIN ================== -->
   <main>
+
+    <!-- TOP BAR -->
     <header class="topbar">
-      <span id="userInfo"></span>
-      <button onclick="logout()">Salir</button>
+      <div id="userInfo"></div>
+      <button class="logout" onclick="logout()">Salir</button>
     </header>
 
-    <section id="view"></section>
+    <!-- VIEW -->
+    <section id="view">
+      <!-- Aquí se carga Dashboard / Kanban / Proyectos dinámicamente -->
+    </section>
+
   </main>
 </div>
 
+<!-- ================== MODAL ================== -->
 <div id="modal" class="modal hidden"></div>
 
+<!-- ================== SCRIPTS ================== -->
+
+<!-- Datos iniciales -->
 <script src="js/data.js"></script>
+
+<!-- Estado global -->
 <script src="js/state.js"></script>
-<script src="js/projects.js"></script>
+
+<!-- Dashboard + gráficas -->
+<script src="js/dashboard.js"></script>
+
+<!-- Kanban -->
 <script src="js/kanban.js"></script>
+
+<!-- Proyectos -->
+<script src="js/projects.js"></script>
+
+<!-- Equipo -->
 <script src="js/team.js"></script>
-<script src="js/notifications.js"></script>
+
+<!-- NOTIFICATIONS -->
+<div id="notifications" class="notifications"></div>
+
+<!-- App principal -->
 <script src="js/app.js"></script>
+
 </body>
 </html>

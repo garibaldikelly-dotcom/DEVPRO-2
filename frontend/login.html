@@ -14,22 +14,32 @@
   <input id="email" placeholder="Email">
   <input id="password" type="password" placeholder="Contraseña">
 
-  <button onclick="handleLogin()">Entrar</button>
-
+  <button type="button" onclick="handleLogin()">Entrar</button>
 </div>
 
 <script src="js/data.js"></script>
-<script src="js/auth.js"></script>
 <script src="js/state.js"></script>
+<script src="js/auth.js"></script>
+
 <script>
 function handleLogin() {
-  const user = authenticate(email.value, password.value);
-  if (!user) return alert("Credenciales inválidas");
+  const emailVal = document.getElementById("email").value;
+  const passVal  = document.getElementById("password").value;
+
+  const user = authenticate(emailVal, passVal);
+
+  if (!user) {
+    alert("Credenciales inválidas");
+    return;
+  }
 
   State.user = user;
   saveState();
+
   window.location.href = "app.html";
+  notify(`👋 Bienvenido ${user.name}`, "success");
 }
 </script>
+
 </body>
 </html>

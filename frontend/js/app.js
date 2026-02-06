@@ -1,10 +1,9 @@
-if(!State.user) location.href="login.html";
+document.addEventListener("DOMContentLoaded", () => {
+  const userInfo = document.getElementById("userInfo");
 
-userInfo.textContent=`${State.user.name} (${State.user.role})`;
+  if (State.user) {
+    userInfo.textContent = `👋 ${State.user.name} (${State.user.role})`;
+  }
 
-function logout(){
-  localStorage.clear();
-  location.href="login.html";
-}
-
-loadDashboard();
+  loadDashboard(); // 👈 clave
+});

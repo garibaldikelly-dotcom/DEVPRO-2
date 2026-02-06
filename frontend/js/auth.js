@@ -1,4 +1,10 @@
-function authenticate(email, password) {
-  if (password !== "1234") return null;
-  return demoUsers.find(u => u.email === email);
+async function authenticate(email, password) {
+  const res = await fetch("http://localhost:3000/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password })
+  });
+
+  if (!res.ok) return null;
+  return await res.json();
 }

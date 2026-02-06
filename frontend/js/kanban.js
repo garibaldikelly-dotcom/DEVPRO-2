@@ -112,7 +112,8 @@ function openTaskForm(){
       <textarea id="tdesc" placeholder="Descripción"></textarea>
 
       <select id="tproj">
-        ${State.projects.map(p=>`<option value="${p.id}">${p.title}</option>`).join("")}
+        ${State.projects.map(p=>`<option value="${p.id}">${p.name}</option>`).join("")}
+
       </select>
 
       <select id="tprio">
@@ -150,6 +151,7 @@ function addTask(){
   saveState();
   modal.classList.add("hidden");
   loadKanban();
+  notify("🧠 Nueva tarea creada", "success");
 }
 
 /* =======================
@@ -187,6 +189,7 @@ function editTask(id){
     </div>
   `;
   modal.classList.remove("hidden");
+  notify("📌 Tarea editada", "info");
 }
 
 function updateTask(){
@@ -203,6 +206,7 @@ function updateTask(){
   modal.classList.add("hidden");
   editingTaskId = null;
   loadKanban();
+  notify("✏️ Tarea actualizada", "success");
 }
 
 function deleteTask(id){
@@ -210,4 +214,5 @@ function deleteTask(id){
   State.tasks = State.tasks.filter(t=>t.id!==id);
   saveState();
   loadKanban();
+  notify("🗑 Tarea eliminada", "warning");
 }

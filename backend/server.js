@@ -1,23 +1,38 @@
-import dotenv from "dotenv";
-dotenv.config();
-
 import express from "express";
-import mongoose from "mongoose";
 import cors from "cors";
-
-import authRoutes from "./routes/auth.js";
+import eventBus from "../shared/eventBus.js";
 
 const app = express();
-
 app.use(cors());
 app.use(express.json());
 
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log("✅ MongoDB conectado"))
-  .catch(err => console.error(err));
+let tasks = [];
 
-app.use("/api/auth", authRoutes);
+// HEALTH CHECK
+app.get("/", (req, res) => {
+  res.send("🧠 Tasks Service OK");
+});
 
-app.listen(process.env.PORT, () => {
-  console.log(`🚀 Backend corriendo en http://localhost:${process.env.PORT}`);
+// CREAR TAREA
+app.post("/tasks", (req, res) => {
+  const task = {
+    id: Date.now(),
+    title: req.body.title,
+    userId: req.body.userId,
+    status: "todo"
+  };
+
+  tasks.push(task);
+
+  // 🔥 PUBLICAR EVENTO
+  eventBus.emit("task_created", {
+    userId: task.userId,
+    message: `🧠 Nueva tarea creada: ${task.title}`
+  });
+
+  res.status(201).json(task);
+});
+
+app.listen(3002, () => {
+  console.log("🧠 Tasks Service running on port 3002");
 });

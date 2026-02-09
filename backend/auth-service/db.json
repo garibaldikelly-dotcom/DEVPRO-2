@@ -1,0 +1,11 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Admin",
+      "email": "admin@devpro.com",
+      "password": "$2a$10$8E6qZpJv1ZzKZbJt3rKz0eZ6u9k9k9k9k9k9k9k9k9k9k9k",
+      "role": "Admin"
+    }
+  ]
+}

@@ -1,24 +1,40 @@
-// ===============================
-// LOCAL NOTIFICATIONS (LIVE SERVER SAFE)
-// ===============================
+// notification.js
 
-let notificationsContainer;
+// Pedir permiso de forma segura
+function ensureNotificationPermission(callback) {
+  if (!("Notification" in window)) {
+    console.warn("Este navegador no soporta notificaciones");
+    return;
+  }
 
-document.addEventListener("DOMContentLoaded", () => {
-  notificationsContainer = document.getElementById("notifications");
-});
-
-function notify(message, type = "info") {
-  if (!notificationsContainer) return;
-
-  const notif = document.createElement("div");
-  notif.className = `notification ${type}`;
-  notif.textContent = message;
-
-  notificationsContainer.appendChild(notif);
-
-  setTimeout(() => {
-    notif.style.opacity = "0";
-    setTimeout(() => notif.remove(), 300);
-  }, 3000);
+  if (Notification.permission === "granted") {
+    callback();
+  } else if (Notification.permission !== "denied") {
+    Notification.requestPermission().then(permission => {
+      if (permission === "granted") {
+        callback();
+      } else {
+        console.warn("Usuario no permitió notificaciones");
+      }
+    });
+  } else {
+    console.warn("Usuario ha rechazado notificaciones previamente");
+  }
 }
+
+// Mostrar notificación
+function showNotification(title, message) {
+  if (Notification.permission === "granted") {
+    const notification = new Notification(title, {
+      body: message,
+      icon: "assets/logo.svg"
+    });
+
+    notification.onclick = () => window.focus();
+  }
+}
+
+// Inicializar al cargar
+document.addEventListener("DOMContentLoaded", () => {
+  ensureNotificationPermission(() => console.log("Notificaciones activas ✅"));
+});

@@ -1,10 +1,14 @@
+// authenticate.js - login local demo
 async function authenticate(email, password) {
-  const res = await fetch("http://localhost:3000/api/auth/login", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password })
-  });
+  // Buscar usuario por email
+  const user = demoUsers.find(u => u.email === email);
 
-  if (!res.ok) return null;
-  return await res.json();
+  // Validar existencia y contraseña
+  if (!user) return null;
+  if (user.password !== password) return null;
+
+  // Retornar usuario (sin password por seguridad)
+  const { password: _, ...userWithoutPass } = user;
+  return userWithoutPass;
 }
+

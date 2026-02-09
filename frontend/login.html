@@ -5,6 +5,7 @@
 <title>DevPro | Login</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body class="login-page">
 
 <div class="login-card">
@@ -22,11 +23,12 @@
 <script src="js/auth.js"></script>
 
 <script>
-function handleLogin() {
-  const emailVal = document.getElementById("email").value;
-  const passVal  = document.getElementById("password").value;
+async function handleLogin() {
 
-  const user = authenticate(emailVal, passVal);
+  const emailVal = document.getElementById("email").value.trim();
+  const passVal  = document.getElementById("password").value.trim();
+
+  const user = await authenticate(emailVal, passVal);
 
   if (!user) {
     alert("Credenciales inválidas");
@@ -37,7 +39,6 @@ function handleLogin() {
   saveState();
 
   window.location.href = "app.html";
-  notify(`👋 Bienvenido ${user.name}`, "success");
 }
 </script>
 

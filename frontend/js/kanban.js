@@ -1,3 +1,12 @@
+// ===============================
+// KANBAN
+// ===============================
+
+let draggedTaskId = null;
+let editingTaskId = null;
+const modal = document.getElementById("modal");
+
+// ---------------- LOAD KANBAN ----------------
 function loadKanban(){
   view.innerHTML = `
     <button class="primary" onclick="openTaskForm()">➕ Nueva Tarea</button>
@@ -19,14 +28,10 @@ function loadKanban(){
       `).join("")}
     </div>
   `;
-
   renderTasks();
 }
 
-/* =======================
-   RENDER DE TAREAS
-======================= */
-
+// ---------------- RENDER TAREAS ----------------
 function renderTasks(){
   document.querySelectorAll(".tasks").forEach(c=>c.innerHTML="");
 
@@ -60,12 +65,7 @@ function renderTasks(){
   });
 }
 
-/* =======================
-   DRAG & DROP REAL
-======================= */
-
-let draggedTaskId = null;
-
+// ---------------- DRAG & DROP ----------------
 function dragTask(e){
   draggedTaskId = e.target.dataset.id;
   e.dataTransfer.effectAllowed = "move";
@@ -94,16 +94,12 @@ function dropTask(e){
 
 function cleanupDrag(){
   draggedTaskId = null;
-  document
-    .querySelectorAll(".dragging,.drag-over")
-    .forEach(el=>el.classList.remove("dragging","drag-over"));
+  document.querySelectorAll(".dragging,.drag-over").forEach(el=>el.classList.remove("dragging","drag-over"));
 }
 
-/* =======================
-   CRUD
-======================= */
-
+// ---------------- CRUD ----------------
 function openTaskForm(){
+  editingTaskId = null;
   modal.innerHTML = `
     <div class="modal-content">
       <h3>Nueva Tarea</h3>
@@ -112,8 +108,7 @@ function openTaskForm(){
       <textarea id="tdesc" placeholder="Descripción"></textarea>
 
       <select id="tproj">
-        ${State.projects.map(p=>`<option value="${p.id}">${p.name}</option>`).join("")}
-
+        ${State.projects.map(p=>`<option value="${p.id}">${p.title}</option>`).join("")}
       </select>
 
       <select id="tprio">
@@ -126,7 +121,7 @@ function openTaskForm(){
         ${State.users.map(u=>`<option value="${u.id}">${u.name} (${u.role})</option>`).join("")}
       </select>
 
-      <input id="tdate" type="date">
+      <input id="tdate" type="date" value="${new Date().toISOString().split('T')[0]}">
       <input id="thours" type="number" placeholder="Horas estimadas">
 
       <button onclick="addTask()">Guardar</button>
@@ -136,31 +131,35 @@ function openTaskForm(){
 }
 
 function addTask(){
+  const ttitle = document.getElementById("ttitle").value;
+  const tdesc = document.getElementById("tdesc").value;
+  const tproj = document.getElementById("tproj").value;
+  const tprio = document.getElementById("tprio").value;
+  const tass = document.getElementById("tass").value;
+  const tdate = document.getElementById("tdate").value;
+  const thours = document.getElementById("thours").value;
+
   State.tasks.push({
     id: Date.now(),
-    title: ttitle.value,
-    description: tdesc.value,
-    project: +tproj.value,
-    priority: tprio.value,
-    assignedTo: +tass.value,
-    date: tdate.value,
-    hours: thours.value,
+    title: ttitle,
+    description: tdesc,
+    project: +tproj,
+    priority: tprio,
+    assignedTo: +tass,
+    date: tdate,
+    hours: +thours,
     status: "todo"
   });
 
   saveState();
   modal.classList.add("hidden");
   loadKanban();
-  notify("🧠 Nueva tarea creada", "success");
 }
 
-/* =======================
-   EDITAR / ELIMINAR
-======================= */
-
+// ---------------- EDIT / UPDATE ----------------
 function editTask(id){
-  const t = State.tasks.find(t=>t.id===id);
   editingTaskId = id;
+  const t = State.tasks.find(t=>t.id===id);
 
   modal.innerHTML = `
     <div class="modal-content">
@@ -189,30 +188,114 @@ function editTask(id){
     </div>
   `;
   modal.classList.remove("hidden");
-  notify("📌 Tarea editada", "info");
 }
 
 function updateTask(){
-  const t = State.tasks.find(t=>t.id===editingTaskId);
+  if(editingTaskId === null) return;
 
-  t.title = ttitle.value;
-  t.description = tdesc.value;
-  t.priority = tprio.value;
-  t.status = tstatus.value;
-  t.date = tdate.value;
-  t.hours = thours.value;
+  const t = State.tasks.find(t=>t.id===editingTaskId);
+  t.title = document.getElementById("ttitle").value;
+  t.description = document.getElementById("tdesc").value;
+  t.priority = document.getElementById("tprio").value;
+  t.status = document.getElementById("tstatus").value;
+  t.date = document.getElementById("tdate").value;
+  t.hours = +document.getElementById("thours").value;
 
   saveState();
   modal.classList.add("hidden");
   editingTaskId = null;
   loadKanban();
-  notify("✏️ Tarea actualizada", "success");
 }
 
+// ---------------- DELETE ----------------
 function deleteTask(id){
   if(!confirm("¿Eliminar esta tarea?")) return;
   State.tasks = State.tasks.filter(t=>t.id!==id);
   saveState();
   loadKanban();
-  notify("🗑 Tarea eliminada", "warning");
+}
+function addTask(){
+  const ttitle = document.getElementById("ttitle").value;
+  const tdesc = document.getElementById("tdesc").value;
+  const tproj = document.getElementById("tproj").value;
+  const tprio = document.getElementById("tprio").value;
+  const tass = document.getElementById("tass").value;
+  const tdate = document.getElementById("tdate").value;
+  const thours = document.getElementById("thours").value;
+
+  const newTask = {
+    id: Date.now(),
+    title: ttitle,
+    description: tdesc,
+    project: +tproj,
+    priority: tprio,
+    assignedTo: +tass,
+    date: tdate,
+    hours: +thours,
+    status: "todo"
+  };
+
+  State.tasks.push(newTask);
+  saveState();
+  modal.classList.add("hidden");
+  loadKanban();
+
+  ensureNotificationPermission(() => {
+    showNotification("📝 Nueva tarea creada", `${newTask.title}`);
+  });
+}
+
+function updateTask(){
+  if(editingTaskId === null) return;
+
+  const t = State.tasks.find(t=>t.id===editingTaskId);
+  t.title = document.getElementById("ttitle").value;
+  t.description = document.getElementById("tdesc").value;
+  t.priority = document.getElementById("tprio").value;
+  t.status = document.getElementById("tstatus").value;
+  t.date = document.getElementById("tdate").value;
+  t.hours = +document.getElementById("thours").value;
+
+  saveState();
+  modal.classList.add("hidden");
+  editingTaskId = null;
+  loadKanban();
+
+  ensureNotificationPermission(() => {
+    showNotification("✏️ Tarea actualizada", t.title);
+  });
+}
+
+function deleteTask(id){
+  const t = State.tasks.find(t => t.id === id);
+  if(!t || !confirm("¿Eliminar esta tarea?")) return;
+  State.tasks = State.tasks.filter(t=>t.id!==id);
+  saveState();
+  loadKanban();
+
+  ensureNotificationPermission(() => {
+    showNotification("🗑 Tarea eliminada", t.title);
+  });
+}
+
+function dropTask(e){
+  e.preventDefault();
+  const column = e.currentTarget;
+  const newStatus = column.dataset.status;
+
+  const task = State.tasks.find(t=>t.id == draggedTaskId);
+  if(task){
+    const oldStatus = task.status;
+    task.status = newStatus;
+    saveState();
+    renderTasks();
+
+    if (oldStatus !== newStatus) {
+      ensureNotificationPermission(() => {
+        showNotification("🔄 Tarea movida", `${task.title} → ${newStatus}`);
+      });
+    }
+  }
+
+  cleanupDrag();
 }

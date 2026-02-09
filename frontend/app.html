@@ -14,10 +14,9 @@
 
 <body>
 
-<!-- ================== APP CONTAINER ================== -->
 <div class="app">
 
-  <!-- ================== SIDEBAR ================== -->
+  <!-- SIDEBAR -->
   <aside class="sidebar">
     <img src="assets/logo.svg" alt="DevPro" class="logo">
 
@@ -26,53 +25,41 @@
       <button onclick="loadKanban()">🧠 Tareas</button>
       <button onclick="loadProjects()">📁 Proyectos</button>
       <button onclick="loadTeam()">👥 Equipo</button>
+      <button onclick="loadChat()">💬 Chat</button>
     </nav>
   </aside>
 
-  <!-- ================== MAIN ================== -->
+  <!-- MAIN -->
   <main>
 
-    <!-- TOP BAR -->
     <header class="topbar">
       <div id="userInfo"></div>
-      <button class="logout" onclick="logout()">Salir</button>
+      <button class="logout" onclick="logout()">🚪Salir</button>
     </header>
 
-    <!-- VIEW -->
-    <section id="view">
-      <!-- Aquí se carga Dashboard / Kanban / Proyectos dinámicamente -->
-    </section>
+    <section id="view"></section>
 
   </main>
 </div>
 
-<!-- ================== MODAL ================== -->
+<!-- MODAL -->
 <div id="modal" class="modal hidden"></div>
 
-<!-- ================== SCRIPTS ================== -->
-
-<!-- Datos iniciales -->
-<script src="js/data.js"></script>
-
-<!-- Estado global -->
-<script src="js/state.js"></script>
-
-<!-- Dashboard + gráficas -->
-<script src="js/dashboard.js"></script>
-
-<!-- Kanban -->
-<script src="js/kanban.js"></script>
-
-<!-- Proyectos -->
-<script src="js/projects.js"></script>
-
-<!-- Equipo -->
-<script src="js/team.js"></script>
-
-<!-- NOTIFICATIONS -->
+<!-- Notificaciones -->
 <div id="notifications" class="notifications"></div>
 
-<!-- App principal -->
+<!-- Scripts -->
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/tasks-api.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/kanban.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/team.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/notification.js"></script>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="js/socket.js"></script>
 <script src="js/app.js"></script>
 
 </body>

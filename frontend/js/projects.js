@@ -46,19 +46,21 @@ function openProjectForm(){
   modal.classList.remove("hidden");
 }
 
-function addProject(){
-  State.projects.push({
-    id:Date.now(),
-    title:ptitle.value,
-    description:pdesc.value,
-    status:pstatus.value,
-    priority:pprio.value,
-    start:pstart.value,
-    end:pend.value,
-    progress:pprog.value
-  });
+function addProject() {
+  const project = {
+    id: Date.now(),
+    title: ptitle.value,
+    description: pdesc.value,
+    status: pstatus.value,
+    priority: pprio.value,
+    start: pstart.value,
+    end: pend.value,
+    progress: +pprog.value
+  };
+  State.projects.push(project);
   saveState();
   modal.classList.add("hidden");
+  showNotification("✅ Nuevo proyecto agregado", project.title);
   loadProjects();
 }
 function editProject(id){
@@ -92,8 +94,11 @@ function editProject(id){
   modal.classList.remove("hidden");
 }
 
-function updateProject(){
-  const p = State.projects.find(p=>p.id===editingProjectId);
+let editingProjectId = null;
+
+function updateProject() {
+  const p = State.projects.find(p => p.id === editingProjectId);
+  if (!p) return;
 
   p.title = ptitle.value;
   p.description = pdesc.value;
@@ -105,6 +110,7 @@ function updateProject(){
 
   saveState();
   modal.classList.add("hidden");
+  showNotification("✅ Proyecto actualizado", p.title);
   editingProjectId = null;
   loadProjects();
 }
@@ -114,4 +120,55 @@ function deleteProject(id){
   State.projects = State.projects.filter(p=>p.id!==id);
   saveState();
   loadProjects();
+}
+function addProject(){
+  const project = {
+    id:Date.now(),
+    title:ptitle.value,
+    description:pdesc.value,
+    status:pstatus.value,
+    priority:pprio.value,
+    start:pstart.value,
+    end:pend.value,
+    progress:pprog.value
+  };
+  State.projects.push(project);
+  saveState();
+  modal.classList.add("hidden");
+  loadProjects();
+
+  ensureNotificationPermission(() => {
+    showNotification("📁 Nuevo proyecto", project.title);
+  });
+}
+
+function updateProject(){
+  const p = State.projects.find(p => p.id === editingProjectId);
+  p.title = ptitle.value;
+  p.description = pdesc.value;
+  p.status = pstatus.value;
+  p.priority = pprio.value;
+  p.start = pstart.value;
+  p.end = pend.value;
+  p.progress = pprog.value;
+  saveState();
+  modal.classList.add("hidden");
+  editingProjectId = null;
+  loadProjects();
+
+  ensureNotificationPermission(() => {
+    showNotification("✏️ Proyecto actualizado", p.title);
+  });
+}
+
+function deleteProject(id){
+  const p = State.projects.find(p => p.id === id);
+  if(!p || !confirm("¿Eliminar este proyecto?")) return;
+  State.projects = State.projects.filter(pr=>pr.id!==id);
+  saveState();
+  loadProjects();
+
+  ensureNotificationPermission(() => {
+    showNotification("🗑 Proyecto eliminado", p.title);
+  });
 }

@@ -1,0 +1,73 @@
+version: "3.9"
+
+services:
+
+  auth-service:
+    build: ./auth-service
+    container_name: auth-service
+    ports:
+      - "3000:3000"
+    networks:
+      - devpro-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  project-service:
+    build: ./project-service
+    container_name: project-service
+    ports:
+      - "3001:3001"
+    networks:
+      - devpro-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  task-service:
+    build: ./task-service
+    container_name: task-service
+    ports:
+      - "3002:3002"
+    networks:
+      - devpro-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3002"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  notification-service:
+    build: ./notification-service
+    container_name: notification-service
+    ports:
+      - "3003:3003"
+    networks:
+      - devpro-network
+    depends_on:
+      - task-service
+      - project-service
+
+  dashboard-service:
+    build: ./dashboard-service
+    container_name: dashboard-service
+    ports:
+      - "3004:3004"
+    networks:
+      - devpro-network
+    depends_on:
+      - project-service
+      - task-service
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3004"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  devpro-network:
+    driver: bridge
